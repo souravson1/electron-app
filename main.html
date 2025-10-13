@@ -1,1 +1,16 @@
-<h1>MY TODOS</h1>
+<head>
+</head>
+<body>
+    <h1>MY TODOS</h1>
+    <ul></ul>
+    <script>
+        window.electronAPI.receiveTodo((todo) => {
+            const li = document.createElement('li');
+            li.textContent = todo;
+            document.querySelector('ul').appendChild(li);
+        });
+        window.electronAPI.onClearTodos(() => {
+            document.querySelector('ul').innerHTML = '';
+        });
+    </script>
+</body>
